@@ -7,7 +7,7 @@ const verified = new Date(`${VERIFIED_AT}T00:00:00Z`).toLocaleDateString('en-US'
 ---
 <div id="ffpc" class="mb-20 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 sm:p-8 shadow-sm">
   <div class="text-center max-w-2xl mx-auto mb-6">
-    <h3 class="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">Where FlowForm's price falls</h3>
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">Where FlowForm's price falls</h2>
     <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">Monthly price for the same submission volume, using each provider's cheapest public plan that covers it.</p>
   </div>
 
@@ -33,7 +33,8 @@ const verified = new Date(`${VERIFIED_AT}T00:00:00Z`).toLocaleDateString('en-US'
           </button>
         ))}
       </div>
-      <div class="ffpc-body" aria-live="polite" set:html={renderComparison(key, DEFAULT_VOLUME)} />
+      <p class="ffpc-status sr-only" aria-live="polite"></p>
+      <div class="ffpc-body" set:html={renderComparison(key, DEFAULT_VOLUME)} />
     </section>
   ))}
 
@@ -51,7 +52,7 @@ const verified = new Date(`${VERIFIED_AT}T00:00:00Z`).toLocaleDateString('en-US'
 </style>
 
 <script>
-  import { renderComparison } from '../data/pricing-compare.js';
+  import { SEGMENTS, renderComparison } from '../data/pricing-compare.js';
 
   const root = document.getElementById('ffpc');
   const tooltip = document.getElementById('ffpc-tooltip');
@@ -69,7 +70,10 @@ const verified = new Date(`${VERIFIED_AT}T00:00:00Z`).toLocaleDateString('en-US'
         const volume = Number(volumeBtn.dataset.volume);
         panel.querySelectorAll('.ffpc-volume').forEach((b) => b.setAttribute('aria-pressed', String(b === volumeBtn)));
         panel.dataset.volume = String(volume);
-        body.innerHTML = renderComparison(panel.dataset.panel as string, volume);
+        const key = panel.dataset.panel as keyof typeof SEGMENTS;
+        body.innerHTML = renderComparison(key, volume);
+        const status = panel.querySelector<HTMLElement>('.ffpc-status');
+        if (status) status.textContent = `Showing prices at ${volume.toLocaleString('en-US')} ${SEGMENTS[key].unit} per month`;
       }
 
       if (segmentBtn) {
@@ -99,6 +103,7 @@ const verified = new Date(`${VERIFIED_AT}T00:00:00Z`).toLocaleDateString('en-US'
       if (row) show(row);
     });
     root.addEventListener('focusout', hide);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
     window.addEventListener('scroll', hide, { passive: true });
   }
 </script>
