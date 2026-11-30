@@ -19,6 +19,7 @@ export const SEGMENTS = {
     label: 'Simple forms',
     unit: 'submissions',
     description: 'Contact and lead forms posted to a form backend.',
+    note: 'Web3Forms is not shown: its pricing page blocks automated checks, so its prices could not be re-verified on this date.',
     competitors: [
       {
         name: 'Formspree',
@@ -227,7 +228,7 @@ export function buildComparison(segmentKey, volume) {
 function differenceLabel(competitorUsd, flowformUsd) {
   if (competitorUsd === flowformUsd) return 'Same price';
   if (competitorUsd > flowformUsd) {
-    return `${Math.round(((competitorUsd - flowformUsd) / competitorUsd) * 100)}% less`;
+    return `${Math.round(((competitorUsd - flowformUsd) / competitorUsd) * 100)}% cheaper`;
   }
   return `${formatUsd(Math.round((flowformUsd - competitorUsd) * 100) / 100)} more`;
 }
@@ -260,6 +261,9 @@ export function renderComparison(segmentKey, volume) {
   const unit = c.segment.unit;
   const volumeText = c.volume.toLocaleString('en-US');
   const ffUsd = Math.round(c.flowform.usd * 100) / 100;
+  const paygMonths = c.flowform.plan === 'Pay-as-you-go credits'
+    ? Math.floor(FLOWFORM.payg.usd / c.flowform.usd)
+    : 0;
 
   const rows = [
     ...c.priced.map((comp) => barRow({
@@ -268,7 +272,7 @@ export function renderComparison(segmentKey, volume) {
       usd: comp.usd,
       max: c.max,
       kind: 'competitor',
-      tooltip: `${comp.name} ${comp.plan}: ${formatUsd(comp.usd)}/mo, includes ${formatLimit(comp.limit)}, ${{ annual: 'billed annually', monthly: 'billed monthly', free: 'free plan' }[comp.billing]}`,
+      tooltip: `${comp.name} ${comp.plan}: ${formatUsd(comp.usd)}/mo, includes ${formatLimit(comp.limit)}, ${comp.usd === 0 ? 'free plan' : comp.billing === 'annual' ? 'billed annually' : 'billed monthly'}`,
     })),
     barRow({
       name: 'FlowForm Cloud',
@@ -276,7 +280,7 @@ export function renderComparison(segmentKey, volume) {
       usd: c.flowform.usd,
       max: c.max,
       kind: 'flowform',
-      tooltip: `FlowForm Cloud: ${formatUsd(ffUsd)}/mo at ${volumeText} ${unit} (${c.flowform.plan})`,
+      tooltip: `FlowForm Cloud: ${formatUsd(ffUsd)}/mo at ${volumeText} ${unit} (${c.flowform.plan}${paygMonths ? `: one ${formatUsd(FLOWFORM.payg.usd)} pack of ${FLOWFORM.payg.credits.toLocaleString('en-US')} credits lasts about ${paygMonths} months at this volume` : ''})`,
     }),
     barRow({
       name: 'FlowForm self-host',
@@ -317,7 +321,7 @@ export function renderComparison(segmentKey, volume) {
 
   return `<div class="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
     <div>
-      <h4 class="sr-only">Monthly price at ${volumeText} ${unit} per month</h4>
+      <h3 class="sr-only">Monthly price at ${volumeText} ${unit} per month</h3>
       <ul class="space-y-1.5" aria-label="Monthly price at ${volumeText} ${unit} per month">${rows}</ul>
       ${customNote}
       ${segmentNote}
@@ -334,7 +338,7 @@ export function renderComparison(segmentKey, volume) {
     <table class="w-full text-left text-sm">
       <caption class="sr-only">Competitor monthly prices at ${volumeText} ${unit} per month compared with FlowForm Cloud</caption>
       <thead class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
-        <tr><th scope="col" class="py-2 pr-3 font-semibold">Provider (plan)</th><th scope="col" class="py-2 pr-3 font-semibold">Price at ${escapeHtml(formatVolume(c.volume))}/mo</th><th scope="col" class="hidden sm:table-cell py-2 pr-3 font-semibold">FlowForm Cloud</th><th scope="col" class="py-2 font-semibold">vs FlowForm Cloud</th></tr>
+        <tr><th scope="col" class="py-2 pr-3 font-semibold">Provider (plan)</th><th scope="col" class="py-2 pr-3 font-semibold">Price at ${escapeHtml(formatVolume(c.volume))}/mo</th><th scope="col" class="hidden sm:table-cell py-2 pr-3 font-semibold">FlowForm Cloud</th><th scope="col" class="py-2 font-semibold">FlowForm Cloud is</th></tr>
       </thead>
       <tbody>${tableRows}</tbody>
     </table>
