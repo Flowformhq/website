@@ -39,7 +39,7 @@ With FlowForm, **every core engine feature is open-source under AGPLv3**. You ge
 | Dimension | FlowForm (Mode 2) | Tally |
 | :--- | :--- | :--- |
 | **Open Source** | **Yes (AGPLv3 + Commercial)** | No (Proprietary SaaS) |
-| **Hosting** | Self-Hosted today; Cloud Free (250/mo) planned | Tally Cloud Only |
+| **Hosting** | Self-hosted, or FlowForm Cloud | Tally Cloud Only |
 | **Custom Domains** | Your own domain ($0 platform cost) | Requires Pro ($24 to $29/month) |
 | **Team Member Seats** | No software seat tax ($0 platform cost) | Requires Pro ($24 to $29/month) |
 | **Frontend Embedding** | Native React, Vue 3, Next.js, Livewire SDKs | `<iframe>` or popup widget |

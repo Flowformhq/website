@@ -41,7 +41,7 @@ export const COMPETITORS: CompetitorComparison[] = [
     rows: [
       {
         dimension: 'Hosting & License',
-        flowform: 'Open-source AGPLv3 self-hosted (+ MIT SDKs/starter kits); Cloud Free (250/mo) is planned.',
+        flowform: 'Open-source AGPLv3 self-hosted (+ MIT SDKs/starter kits), or FlowForm Cloud: 50 free submissions/mo, Cloud Pro $29/mo for 25,000.',
         competitor: 'Closed-source managed cloud SaaS only (no self-host option).',
       },
       {
@@ -104,7 +104,7 @@ export const COMPETITORS: CompetitorComparison[] = [
     rows: [
       {
         dimension: 'Hosting & License',
-        flowform: 'Open-source AGPLv3 self-hosted engine (+ MIT starter kits); Cloud Free (250/mo) is planned.',
+        flowform: 'Open-source AGPLv3 self-hosted engine (+ MIT starter kits), or FlowForm Cloud: 50 free submissions/mo, Cloud Pro $29/mo for 25,000.',
         competitor: 'Closed-source hosted SaaS relay.',
       },
       {
@@ -170,7 +170,7 @@ export const COMPETITORS: CompetitorComparison[] = [
       },
       {
         dimension: 'Cloud Status',
-        flowform: 'Cloud Free (250/mo) is currently planned and not yet live; self-hosted engine is available today.',
+        flowform: 'FlowForm Cloud is live (50 free submissions/mo, Cloud Pro $29/mo for 25,000); the self-hosted engine is free under AGPLv3.',
         competitor: 'Hosted Cloud Free ($0), Pro ($25/mo annual), Business ($67/mo annual), Enterprise ($220/mo annual) are live.',
       },
       {
@@ -216,7 +216,7 @@ export const COMPETITORS: CompetitorComparison[] = [
     rows: [
       {
         dimension: 'Hosting & License',
-        flowform: 'Open-source AGPLv3 self-hosted (+ MIT starter kits); Cloud Free (250/mo) is planned.',
+        flowform: 'Open-source AGPLv3 self-hosted (+ MIT starter kits), or FlowForm Cloud: 50 free submissions/mo, Cloud Pro $29/mo for 25,000.',
         competitor: 'Closed-source hosted SaaS only.',
       },
       {
@@ -271,7 +271,7 @@ export const COMPETITORS: CompetitorComparison[] = [
     rows: [
       {
         dimension: 'Hosting & License',
-        flowform: 'Open-source AGPLv3 self-hosted engine (+ MIT starter kits); Cloud Free (250/mo) is planned.',
+        flowform: 'Open-source AGPLv3 self-hosted engine (+ MIT starter kits), or FlowForm Cloud: 50 free submissions/mo, Cloud Pro $29/mo for 25,000.',
         competitor: 'Closed-source hosted SaaS only (EU cloud).',
       },
       {
