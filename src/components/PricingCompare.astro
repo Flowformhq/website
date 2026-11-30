@@ -8,7 +8,7 @@ const verified = new Date(`${VERIFIED_AT}T00:00:00Z`).toLocaleDateString('en-US'
 <div id="ffpc" class="mb-20 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 sm:p-8 shadow-sm">
   <div class="text-center max-w-2xl mx-auto mb-6">
     <h3 class="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">Where FlowForm's price falls</h3>
-    <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">Monthly price for the same submission volume, using each provider's cheapest public plan that covers it.</p>
+    <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">Monthly price for the same volume, using each provider's cheapest public plan that covers it.</p>
   </div>
 
   {segmentKeys.length > 1 && (
@@ -38,7 +38,7 @@ const verified = new Date(`${VERIFIED_AT}T00:00:00Z`).toLocaleDateString('en-US'
   ))}
 
   <p class="mt-6 text-xs leading-relaxed text-gray-500 dark:text-gray-400">
-    Prices checked {verified} on each provider's public pricing page (linked in the table): the lowest advertised per-month price, using annual billing where offered, for the cheapest plan whose monthly limit covers the volume. Other plan limits (forms, seats, storage) differ by provider. FlowForm Cloud: {FLOWFORM.freePerMonth} free submissions/month, then pay-as-you-go credits (${FLOWFORM.payg.usd} per {FLOWFORM.payg.credits.toLocaleString('en-US')} credits, {FLOWFORM.payg.creditsPerSubmission} credits per submission with an email notification; credits never expire) or Cloud Pro at ${FLOWFORM.cloudPro.usd}/month for up to {FLOWFORM.cloudPro.limit.toLocaleString('en-US')}, whichever is cheaper. Self-hosting is free under AGPLv3; hosting costs are yours.
+    Prices checked {verified} on each provider's public pricing page (linked in the table): the lowest advertised per-month price, using annual billing where offered, for the cheapest plan whose monthly submission or response limit covers the volume. Other plan limits (forms, seats, storage) differ by provider. FlowForm Cloud: {FLOWFORM.freePerMonth} free submissions/month, then pay-as-you-go credits (${FLOWFORM.payg.usd} per {FLOWFORM.payg.credits.toLocaleString('en-US')} credits, {FLOWFORM.payg.creditsPerSubmission} credits per submission with an email notification; credits never expire) or Cloud Pro at ${FLOWFORM.cloudPro.usd}/month for up to {FLOWFORM.cloudPro.limit.toLocaleString('en-US')}, whichever is cheaper. Self-hosting is free under AGPLv3; hosting costs are yours.
   </p>
   <div id="ffpc-tooltip" role="tooltip" hidden class="pointer-events-none fixed z-50 max-w-xs rounded-md bg-gray-900 px-3 py-2 text-xs text-white shadow-lg dark:bg-gray-100 dark:text-gray-900"></div>
 </div>

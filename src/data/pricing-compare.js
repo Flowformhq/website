@@ -77,6 +77,67 @@ export const SEGMENTS = {
       },
     ],
   },
+  complex: {
+    label: 'Complex forms',
+    unit: 'responses',
+    description: 'Multi-step forms with conditional logic and stored responses.',
+    note: 'Tally, Fillout, Paperform and OpnForm include conditional logic on their free plans, which carry the vendor\'s branding. Jotform\'s pricing page does not state which plans include conditional logic. Formstack is excluded because its limits are per form, not per month.',
+    competitors: [
+      {
+        name: 'Typeform',
+        url: 'https://www.typeform.com/pricing/',
+        billing: 'annual',
+        plans: [
+          { name: 'Basic', usd: 28, limit: 100 },
+          { name: 'Plus', usd: 56, limit: 1000 },
+          { name: 'Business', usd: 91, limit: 10000 },
+        ],
+      },
+      {
+        name: 'Jotform',
+        url: 'https://www.jotform.com/pricing/',
+        billing: 'annual',
+        plans: [
+          { name: 'Starter', usd: 0, limit: 100 },
+          { name: 'Bronze', usd: 34, limit: 1000 },
+          { name: 'Silver', usd: 39, limit: 2500 },
+          { name: 'Gold', usd: 99, limit: 10000 },
+        ],
+      },
+      {
+        name: 'Fillout',
+        url: 'https://www.fillout.com/pricing',
+        billing: 'annual',
+        plans: [
+          { name: 'Free', usd: 0, limit: 1000 },
+          { name: 'Starter', usd: 15, limit: 2000 },
+          { name: 'Pro', usd: 40, limit: 5000 },
+          { name: 'Business', usd: 75, limit: UNLIMITED },
+        ],
+      },
+      {
+        name: 'Paperform',
+        url: 'https://paperform.com/pricing/',
+        billing: 'annual',
+        plans: [
+          { name: 'Free', usd: 0, limit: 30 },
+          { name: 'Pro', usd: 49, limit: UNLIMITED },
+        ],
+      },
+      {
+        name: 'Tally',
+        url: 'https://tally.so/pricing',
+        billing: 'free',
+        plans: [{ name: 'Free', usd: 0, limit: UNLIMITED }],
+      },
+      {
+        name: 'OpnForm',
+        url: 'https://opnform.com/pricing',
+        billing: 'free',
+        plans: [{ name: 'Free', usd: 0, limit: UNLIMITED }],
+      },
+    ],
+  },
 };
 
 export function flowformCloudPrice(volume) {
@@ -207,7 +268,7 @@ export function renderComparison(segmentKey, volume) {
       usd: comp.usd,
       max: c.max,
       kind: 'competitor',
-      tooltip: `${comp.name} ${comp.plan}: ${formatUsd(comp.usd)}/mo, includes ${formatLimit(comp.limit)}, ${comp.billing === 'annual' ? 'billed annually' : 'billed monthly'}`,
+      tooltip: `${comp.name} ${comp.plan}: ${formatUsd(comp.usd)}/mo, includes ${formatLimit(comp.limit)}, ${{ annual: 'billed annually', monthly: 'billed monthly', free: 'free plan' }[comp.billing]}`,
     })),
     barRow({
       name: 'FlowForm Cloud',
@@ -227,6 +288,9 @@ export function renderComparison(segmentKey, volume) {
     }),
   ].join('');
 
+  const segmentNote = c.segment.note
+    ? `<p class="mt-2 text-xs text-gray-500 dark:text-gray-400">${escapeHtml(c.segment.note)}</p>`
+    : '';
   const customNote = c.custom.length
     ? `<p class="mt-2 text-xs text-gray-500 dark:text-gray-400">No public plan covers ${volumeText} ${unit}/mo (custom pricing): ${c.custom.map((x) => escapeHtml(x.name)).join(', ')}.</p>`
     : '';
@@ -256,6 +320,7 @@ export function renderComparison(segmentKey, volume) {
       <h4 class="sr-only">Monthly price at ${volumeText} ${unit} per month</h4>
       <ul class="space-y-1.5" aria-label="Monthly price at ${volumeText} ${unit} per month">${rows}</ul>
       ${customNote}
+      ${segmentNote}
     </div>
     <div class="flex flex-col gap-3">
       ${statTiles}
