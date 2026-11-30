@@ -1,0 +1,104 @@
+---
+import { FLOWFORM, SEGMENTS, VERIFIED_AT, VOLUMES, formatVolume, renderComparison } from '../data/pricing-compare.js';
+
+const DEFAULT_VOLUME = 5000;
+const segmentKeys = Object.keys(SEGMENTS);
+const verified = new Date(`${VERIFIED_AT}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<div id="ffpc" class="mb-20 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 sm:p-8 shadow-sm">
+  <div class="text-center max-w-2xl mx-auto mb-6">
+    <h3 class="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">Where FlowForm's price falls</h3>
+    <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">Monthly price for the same submission volume, using each provider's cheapest public plan that covers it.</p>
+  </div>
+
+  {segmentKeys.length > 1 && (
+    <div class="ffpc-segments flex justify-center gap-2 mb-5" role="group" aria-label="Form type">
+      {segmentKeys.map((key, i) => (
+        <button type="button" data-segment={key} aria-pressed={i === 0 ? 'true' : 'false'}
+          class="ffpc-segment rounded-full border px-4 py-1.5 text-sm font-semibold transition border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 aria-pressed:border-indigo-600 aria-pressed:bg-indigo-600 aria-pressed:text-white dark:aria-pressed:border-cyan-500 dark:aria-pressed:bg-cyan-500 dark:aria-pressed:text-gray-950">
+          {SEGMENTS[key].label}
+        </button>
+      ))}
+    </div>
+  )}
+
+  {segmentKeys.map((key, i) => (
+    <section class="ffpc-panel" data-panel={key} data-volume={DEFAULT_VOLUME} hidden={i > 0} aria-label={`${SEGMENTS[key].label} price comparison`}>
+      <p class="text-center text-xs text-gray-500 dark:text-gray-400 mb-3">{SEGMENTS[key].description}</p>
+      <div class="flex flex-wrap justify-center gap-2 mb-6" role="group" aria-label={`Monthly ${SEGMENTS[key].unit}`}>
+        {VOLUMES.map((v) => (
+          <button type="button" data-volume={v} aria-pressed={v === DEFAULT_VOLUME ? 'true' : 'false'}
+            class="ffpc-volume rounded-lg border px-3 py-1.5 text-sm font-semibold tabular-nums transition border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-indigo-400 aria-pressed:border-indigo-600 aria-pressed:text-indigo-700 aria-pressed:bg-indigo-50 dark:aria-pressed:border-cyan-500 dark:aria-pressed:text-cyan-300 dark:aria-pressed:bg-cyan-950/40">
+            {formatVolume(v)}
+          </button>
+        ))}
+      </div>
+      <div class="ffpc-body" aria-live="polite" set:html={renderComparison(key, DEFAULT_VOLUME)} />
+    </section>
+  ))}
+
+  <p class="mt-6 text-xs leading-relaxed text-gray-500 dark:text-gray-400">
+    Prices checked {verified} on each provider's public pricing page (linked in the table): the lowest advertised per-month price, using annual billing where offered, for the cheapest plan whose monthly limit covers the volume. Other plan limits (forms, seats, storage) differ by provider. FlowForm Cloud: {FLOWFORM.freePerMonth} free submissions/month, then pay-as-you-go credits (${FLOWFORM.payg.usd} per {FLOWFORM.payg.credits.toLocaleString('en-US')} credits, {FLOWFORM.payg.creditsPerSubmission} credits per submission with an email notification; credits never expire) or Cloud Pro at ${FLOWFORM.cloudPro.usd}/month for up to {FLOWFORM.cloudPro.limit.toLocaleString('en-US')}, whichever is cheaper. Self-hosting is free under AGPLv3; hosting costs are yours.
+  </p>
+  <div id="ffpc-tooltip" role="tooltip" hidden class="pointer-events-none fixed z-50 max-w-xs rounded-md bg-gray-900 px-3 py-2 text-xs text-white shadow-lg dark:bg-gray-100 dark:text-gray-900"></div>
+</div>
+
+<style>
+  :global(.ffpc-stripes) {
+    background-image: repeating-linear-gradient(135deg, currentColor 0 3px, transparent 3px 6px);
+    box-shadow: inset 0 0 0 1px currentColor;
+  }
+</style>
+
+<script>
+  import { renderComparison } from '../data/pricing-compare.js';
+
+  const root = document.getElementById('ffpc');
+  const tooltip = document.getElementById('ffpc-tooltip');
+
+  if (root && tooltip) {
+    root.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      const volumeBtn = target.closest<HTMLButtonElement>('.ffpc-volume');
+      const segmentBtn = target.closest<HTMLButtonElement>('.ffpc-segment');
+
+      if (volumeBtn) {
+        const panel = volumeBtn.closest<HTMLElement>('.ffpc-panel');
+        const body = panel?.querySelector<HTMLElement>('.ffpc-body');
+        if (!panel || !body) return;
+        const volume = Number(volumeBtn.dataset.volume);
+        panel.querySelectorAll('.ffpc-volume').forEach((b) => b.setAttribute('aria-pressed', String(b === volumeBtn)));
+        panel.dataset.volume = String(volume);
+        body.innerHTML = renderComparison(panel.dataset.panel as string, volume);
+      }
+
+      if (segmentBtn) {
+        const key = segmentBtn.dataset.segment;
+        root.querySelectorAll('.ffpc-segment').forEach((b) => b.setAttribute('aria-pressed', String(b === segmentBtn)));
+        root.querySelectorAll<HTMLElement>('.ffpc-panel').forEach((p) => { p.hidden = p.dataset.panel !== key; });
+      }
+    });
+
+    const show = (row: HTMLElement) => {
+      tooltip.textContent = row.dataset.tooltip ?? '';
+      tooltip.hidden = false;
+      const rect = row.getBoundingClientRect();
+      const top = rect.top - tooltip.offsetHeight - 8;
+      tooltip.style.top = `${top < 8 ? rect.bottom + 8 : top}px`;
+      tooltip.style.left = `${Math.min(Math.max(8, rect.left + rect.width / 2 - tooltip.offsetWidth / 2), window.innerWidth - tooltip.offsetWidth - 8)}px`;
+    };
+    const hide = () => { tooltip.hidden = true; };
+
+    root.addEventListener('mouseover', (e) => {
+      const row = (e.target as HTMLElement).closest<HTMLElement>('.ffpc-row');
+      if (row) show(row); else hide();
+    });
+    root.addEventListener('mouseleave', hide);
+    root.addEventListener('focusin', (e) => {
+      const row = (e.target as HTMLElement).closest<HTMLElement>('.ffpc-row');
+      if (row) show(row);
+    });
+    root.addEventListener('focusout', hide);
+    window.addEventListener('scroll', hide, { passive: true });
+  }
+</script>
