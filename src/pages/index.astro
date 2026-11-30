@@ -1,4 +1,5 @@
 ---
+import PricingCompare from '../components/PricingCompare.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { AS_OF_DATE, COMPETITORS } from '../data/comparisons';
 
@@ -255,6 +256,8 @@ const schemaOrg = {
   <!-- Pricing Teaser (ADR D4) -->
   <section id="pricing" class="py-24 bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800">
     <div class="max-w-6xl mx-auto px-6">
+      <PricingCompare />
+
       <div class="text-center max-w-3xl mx-auto mb-16">
         <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-cyan-400 bg-indigo-50 dark:bg-indigo-950/60 px-3 py-1 rounded-full border border-indigo-200 dark:border-indigo-800">Predictable &amp; Fair Pricing</span>
         <h2 class="text-3xl sm:text-5xl font-extrabold text-gray-900 dark:text-white mt-4 mb-4">Choose your deployment model</h2>
