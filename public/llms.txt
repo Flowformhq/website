@@ -17,7 +17,7 @@ FlowForm is an open-source, dual-licensed (AGPLv3 core, MIT SDKs and starter kit
   - FlowForm vs Tally: https://flowformhq.com/vs/tally/
 - Endpoint Quickstart Docs: https://docs.flowformhq.com/guide/endpoints/
 - AI Agents & MCP Docs: https://docs.flowformhq.com/guide/ai-agents
-- Docs for LLMs: https://docs.flowformhq.com/llms.txt (index) and https://docs.flowformhq.com/llms-full.txt (full text)
+- Docs for LLMs: https://docs.flowformhq.com/llms.txt (index) and https://docs.flowformhq.com/llms-full.txt (endpoint and AI-agent guides in one file)
 - OpenAPI 3 spec (API v1): https://demo.flowformhq.com/docs/openapi.yaml
 - Live Engine Sandbox: https://demo.flowformhq.com
 - GitHub Repository: https://github.com/Flowformhq/flowform
