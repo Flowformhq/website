@@ -50,7 +50,7 @@ export const CLOUD = [
     items: [
       {
         category: 'new',
-        text: 'Scoped API tokens with an expiry date, a submissions list API for polling, and webhook subscriptions, so automation tools such as n8n and Make can trigger on new submissions.',
+        text: 'Scoped API tokens with an expiry date, a submissions list API for polling, and webhook subscriptions, so automation tools can subscribe to new submissions.',
       },
       {
         category: 'new',
