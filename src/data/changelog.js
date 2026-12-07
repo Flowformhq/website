@@ -27,7 +27,7 @@ export const CLOUD = [
       },
       {
         category: 'fixed',
-        text: "The Google and GitHub sign-in buttons on the login page didn't work yet, so they're hidden until social sign-in is available. Sign in with your email and password.",
+        text: "The Google and GitHub buttons on the sign-in and sign-up pages didn't work, because social sign-in isn't available on Cloud yet. They're hidden until it is. Sign up and sign in with your email and password.",
       },
     ],
   },
