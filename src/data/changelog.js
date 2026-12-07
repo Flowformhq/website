@@ -26,20 +26,20 @@ export const CLOUD = [
         link: { href: 'https://api.flowformhq.com/docs/', label: 'Open the API reference' },
       },
       {
-        category: 'security',
-        text: 'Signing in with Google or GitHub now needs an email address the provider has verified, and only connects to an existing FlowForm account whose email is verified too. If you created your account with an email and password, keep signing in with your password.',
-      },
-      {
-        category: 'security',
-        text: 'We no longer keep the access tokens Google and GitHub issue when you sign in with them. Tokens stored before this update have been deleted.',
-      },
-      {
         category: 'improved',
         text: 'Google and GitHub sign-in matches your email address regardless of capitalisation.',
       },
       {
         category: 'fixed',
         text: 'New accounts created with Google or GitHub are now marked as verified.',
+      },
+      {
+        category: 'security',
+        text: 'Signing in with Google or GitHub now needs an email address the provider has verified, and only connects to an existing FlowForm account whose email is verified too. If you created your account with an email and password, keep signing in with your password.',
+      },
+      {
+        category: 'security',
+        text: 'We no longer keep the access tokens Google and GitHub issue when you sign in with them. Tokens stored before this update have been deleted.',
       },
     ],
   },
