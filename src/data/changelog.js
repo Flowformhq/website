@@ -83,7 +83,7 @@ export const ENGINE = [
       'Security fixes for social login account linking and client-IP handling in rate limits.',
       'Telemetry is now off by default.',
     ],
-    upgrade: 'One migration. Read the upgrade notes for the new Docker entrypoint, TRUSTED_PROXIES and social login changes.',
+    upgrade: 'One migration. Read the upgrade notes for the new Docker entrypoint, the Compose sqlite volume move to /data, TRUSTED_PROXIES, social login, and telemetry now being off by default.',
   },
   {
     version: '0.1.0',
